@@ -55,7 +55,7 @@
       <!-- Submit -->
       <button onclick="connectServer()" 
               class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white py-4 rounded-2xl font-bold text-lg shadow-lg hover:brightness-110 transition">
-        🔗 一键连接 Hostinger 服务器并注册
+        🔗  注册
       </button>
 
       <p class="text-center text-xs text-gray-500">
@@ -73,7 +73,7 @@
 <!-- 触发按钮示例（替换你原来卡片里的按钮） -->
 <button onclick="openHostingerModal()" 
         class="block w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-2xl font-bold text-lg shadow">
-  立即注册拿佣金 →（弹出专业登录页）
+  立即注册拿佣金 
 </button>
 
 <script>
