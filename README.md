@@ -26,10 +26,10 @@
     <div class="p-6 space-y-5">
       <!-- Social Buttons -->
       <div class="grid grid-cols-3 gap-3">
-        <button onclick="connectWith('Google')" class="border py-3 rounded-xl hover:bg-gray-50 flex flex-col items-center text-sm">
+        <button onclick="connectWith('https//:www.Google.com')" class="border py-3 rounded-xl hover:bg-gray-50 flex flex-col items-center text-sm">
           <span class="text-xl">🔵</span> Google
         </button>
-        <button onclick="connectWith('QQ')" class="border py-3 rounded-xl hover:bg-gray-50 flex flex-col items-center text-sm">
+        <button onclick="connectWith('https//:QQ.com')" class="border py-3 rounded-xl hover:bg-gray-50 flex flex-col items-center text-sm">
           <span class="text-xl">💬</span> QQ邮箱
         </button>
         <button onclick="connectWith('Phone')" class="border py-3 rounded-xl hover:bg-gray-50 flex flex-col items-center text-sm">
