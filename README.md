@@ -7,6 +7,128 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style> body { font-family: system-ui; } .hero { background: linear-gradient(135deg, #0ea5e9, #22d3ee); } </style>
 </head>
+<!-- 1. 把下面这段代码放在你 index.html 的 </body> 前面 -->
+<div id="hostingerModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
+    
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white p-5 text-center">
+      <h2 class="text-2xl font-bold">Hostinger 建站主机</h2>
+      <p class="text-sm opacity-90">首年 ¥15/月 + 高佣金 • 新手躺赚基地</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex border-b">
+      <button onclick="switchTab(0)" id="tab0" class="flex-1 py-4 font-bold border-b-2 border-blue-600 text-blue-600">注册新账号</button>
+      <button onclick="switchTab(1)" id="tab1" class="flex-1 py-4 font-bold text-gray-500">已有账号登录</button>
+    </div>
+
+    <div class="p-6 space-y-5">
+      <!-- Social Buttons -->
+      <div class="grid grid-cols-3 gap-3">
+        <button onclick="connectWith('Google')" class="border py-3 rounded-xl hover:bg-gray-50 flex flex-col items-center text-sm">
+          <span class="text-xl">🔵</span> Google
+        </button>
+        <button onclick="connectWith('QQ')" class="border py-3 rounded-xl hover:bg-gray-50 flex flex-col items-center text-sm">
+          <span class="text-xl">💬</span> QQ邮箱
+        </button>
+        <button onclick="connectWith('Phone')" class="border py-3 rounded-xl hover:bg-gray-50 flex flex-col items-center text-sm">
+          📱 手机
+        </button>
+      </div>
+
+      <div class="relative text-center text-xs text-gray-400">—— 或使用以下方式 ——</div>
+
+      <!-- Phone -->
+      <div>
+        <input id="phone" type="tel" placeholder="请输入手机号码（+86）" class="w-full border rounded-xl px-4 py-3">
+        <div class="flex gap-3 mt-3">
+          <input id="code" placeholder="验证码" class="flex-1 border rounded-xl px-4 py-3">
+          <button onclick="sendCode()" class="px-5 bg-gray-800 text-white rounded-xl text-sm">获取验证码</button>
+        </div>
+      </div>
+
+      <!-- Email + Password -->
+      <input id="email" type="email" placeholder="邮箱地址（支持QQ/Gmail）" class="w-full border rounded-xl px-4 py-3">
+      <input id="password" type="password" placeholder="设置密码" class="w-full border rounded-xl px-4 py-3">
+
+      <!-- Submit -->
+      <button onclick="connectServer()" 
+              class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white py-4 rounded-2xl font-bold text-lg shadow-lg hover:brightness-110 transition">
+        🔗 一键连接 Hostinger 服务器并注册
+      </button>
+
+      <p class="text-center text-xs text-gray-500">
+        注册即表示同意 <span class="text-blue-600">Hostinger 服务条款</span>，完成后自动获得联盟佣金资格
+      </p>
+    </div>
+
+    <div class="p-4 border-t text-center">
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500">关闭</button>
+      <button onclick="simulateSuccess()" class="ml-6 text-emerald-600 font-bold">✅ 模拟成功跳转（测试用）</button>
+    </div>
+  </div>
+</div>
+
+<!-- 触发按钮示例（替换你原来卡片里的按钮） -->
+<button onclick="openHostingerModal()" 
+        class="block w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-2xl font-bold text-lg shadow">
+  立即注册拿佣金 →（弹出专业登录页）
+</button>
+
+<script>
+// 控制函数
+function openHostingerModal() {
+  document.getElementById('hostingerModal').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('hostingerModal').classList.add('hidden');
+}
+
+function switchTab(n) {
+  const tabs = document.querySelectorAll('#hostingerModal button');
+  tabs.forEach((el,i) => {
+    if(i < 2) el.classList.toggle('border-b-2', i===n);
+    if(i < 2) el.classList.toggle('text-blue-600', i===n);
+    if(i < 2) el.classList.toggle('text-gray-500', i!==n);
+  });
+}
+
+function connectWith(type) {
+  alert(`🔗 正在跳转 ${type} 授权...\n\n（真实项目中这里可替换为真实OAuth链接）`);
+}
+
+function sendCode() {
+  const btn = event.target;
+  btn.innerHTML = "已发送（60s）";
+  btn.disabled = true;
+  setTimeout(() => { btn.innerHTML = "重新获取"; btn.disabled = false; }, 3000);
+}
+
+function connectServer() {
+  const btn = event.target;
+  const originalText = btn.innerHTML;
+  btn.innerHTML = "🚀 正在连接 Hostinger 服务器...";
+  btn.style.pointerEvents = "none";
+
+  setTimeout(() => {
+    btn.innerHTML = "✅ 连接成功！正在为你创建账号...";
+    setTimeout(() => {
+      alert("🎉 模拟成功！\n\n你的Hostinger联盟账号已创建\n已获得推广资格\n\n下面将跳转到 Hostinger 注册页（真实使用时请换成你的联盟链接）");
+      window.open("https://www.hostinger.com/affiliates", "_blank");
+      closeModal();
+      btn.innerHTML = originalText;
+      btn.style.pointerEvents = "auto";
+    }, 1500);
+  }, 1800);
+}
+
+function simulateSuccess() {
+  alert("✅ 已模拟成功跳转！\n你可以把 window.open() 里的链接换成你的真实Hostinger联盟链接");
+  window.open("https://affiliates.hostinger.com", "_blank");
+}
+</script>
 <body class="bg-gray-50">
 
   <!-- Hero -->
